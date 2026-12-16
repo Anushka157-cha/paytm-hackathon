@@ -1,0 +1,5 @@
+@echo off
+REM NEXORA Windows launcher — calls PowerShell setup
+cd /d "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup_windows.ps1"
+pause

@@ -1,0 +1,25 @@
+name: nexora_flutter
+description: NEXORA wallet Flutter client
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  nexora_client:
+    path: ../nexora_client
+  serverpod_flutter: 4.2.0
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

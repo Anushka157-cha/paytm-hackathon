@@ -1,0 +1,7 @@
+### Returned by register and login (not a table)
+class: AuthResponse
+fields:
+  userId: int
+  email: String
+  displayName: String?
+  token: String

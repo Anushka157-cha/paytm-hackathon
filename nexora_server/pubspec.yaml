@@ -1,0 +1,17 @@
+name: nexora_server
+description: NEXORA wallet backend - Serverpod 4.2
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dependencies:
+  serverpod: 4.2.0
+  serverpod_auth_server: 4.2.0
+  crypto: ^3.0.3
+
+dev_dependencies:
+  lints: '>=3.0.0 <7.0.0'
+  test: '^1.24.2'
+  serverpod_test: 4.2.0

@@ -1,0 +1,15 @@
+### NEXORA user profile (email is the lookup key for transfers)
+class: UserProfile
+table: user_profile
+fields:
+  userId: int
+  displayName: String?
+  email: String
+  createdAt: DateTime, default=now
+indexes:
+  user_profile_user_idx:
+    fields: userId
+    unique: true
+  user_profile_email_idx:
+    fields: email
+    unique: true
