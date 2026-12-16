@@ -1,18 +1,17 @@
 # NEXORA — Flutter + Serverpod 4.2 + PostgreSQL
 
-Genuine Serverpod 4.2 backend with Flutter client.
+NEXORA is an intelligent digital wallet built with Flutter and Serverpod.
 
-**Previous web wallet (Vite/React/PGLite) preserved at:** `../nexora_web_backup`
+## Live deployment
 
-## Honest status of this environment
+- Flutter Web: https://nexora-wallet-frontend.vercel.app/
+- Serverpod API: https://nexora-wallet.api.serverpod.space/
+- Backend readiness: https://nexora-wallet.api.serverpod.space/readyz
+- GitHub: https://github.com/Anushka157-cha/paytm-hackathon
 
-The cloud sandbox used to prepare this repo has **~1.2 GB RAM**. That is **not enough** to:
-
-- Finish `serverpod generate` reliably
-- Install full Flutter
-- Run PostgreSQL + Serverpod + Flutter together
-
-**Generated protocol stubs were removed on purpose.** They were incomplete and would not run. You must run `serverpod generate` on your laptop. Until then the client package will not compile — that is expected.
+The backend and web frontend are deployed. The API readiness endpoint returns
+HTTP 200. The Android release APK and authenticated wallet-flow tests still
+require an Android SDK and authorized test accounts, respectively.
 
 What **is** complete in source:
 
@@ -134,7 +133,31 @@ flutter build apk --release --dart-define=NEXORA_API=https://YOUR_PRODUCTION_API
 
 Point `NEXORA_API` at the public Serverpod API URL (trailing slash as expected by the generated client).
 
-## Serverpod Cloud (after local MVP works)
+## Production builds
+
+Build Flutter Web against the deployed API:
+
+```powershell
+cd nexora_flutter
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter build web --release --no-tree-shake-icons --dart-define=NEXORA_API=https://nexora-wallet.api.serverpod.space/
+```
+
+The release assets are written to `nexora_flutter/build/web`. Deploy that
+directory with the Vercel CLI after linking the Vercel project.
+
+Build the Android release APK (requires the Android SDK and accepted Android
+SDK licenses):
+
+```powershell
+cd nexora_flutter
+flutter build apk --release --dart-define=NEXORA_API=https://nexora-wallet.api.serverpod.space/
+```
+
+The APK output path is `nexora_flutter/build/app/outputs/flutter-apk/app-release.apk`.
+
+## Serverpod Cloud
 
 **Do not invent or commit credentials.** Log in and deploy only after you authorize the account.
 
@@ -151,8 +174,8 @@ Commands (run only with your authorization):
 
 ```powershell
 cd nexora_server
-serverpod cloud login
-serverpod cloud deploy
+serverpod cloud auth login
+serverpod cloud launch
 ```
 
 ## Troubleshooting

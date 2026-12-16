@@ -12,6 +12,7 @@ dependencies:
   nexora_client:
     path: ../nexora_client
   serverpod_flutter: 4.2.0
+  serverpod_client: 4.2.0
   cupertino_icons: ^1.0.8
   provider: ^6.1.2
   intl: any

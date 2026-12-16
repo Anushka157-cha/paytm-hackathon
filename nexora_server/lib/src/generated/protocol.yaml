@@ -1,0 +1,9 @@
+auth:
+  - register:
+  - login:
+wallet:
+  - createWallet:
+  - demoTopUp:
+  - transfer:
+  - getMyWallet:
+  - getHistory:

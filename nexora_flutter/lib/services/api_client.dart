@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:nexora_client/nexora_client.dart';
+import 'package:serverpod_client/serverpod_client.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
 
 /// Wraps the generated Serverpod [Client] for the Flutter UI.
@@ -11,9 +12,15 @@ class ApiClient extends ChangeNotifier {
                 'NEXORA_API',
                 defaultValue: 'http://localhost:8080/',
               ),
-        )..connectivityMonitor = FlutterConnectivityMonitor();
+        ),
+        _authKeyProvider = _MemoryAuthKeyProvider() {
+    client
+      ..connectivityMonitor = FlutterConnectivityMonitor()
+      ..authKeyProvider = _authKeyProvider;
+  }
 
   final Client client;
+  final _MemoryAuthKeyProvider _authKeyProvider;
 
   AuthResponse? _session;
   bool get isAuthenticated => _session != null;
@@ -28,20 +35,20 @@ class ApiClient extends ChangeNotifier {
   }) async {
     final res = await client.auth.register(email, password, displayName);
     _session = res;
-    await client.authenticationKeyManager?.put(res.token);
+    _authKeyProvider.setToken(res.token);
     notifyListeners();
   }
 
   Future<void> login(String email, String password) async {
     final res = await client.auth.login(email, password);
     _session = res;
-    await client.authenticationKeyManager?.put(res.token);
+    _authKeyProvider.setToken(res.token);
     notifyListeners();
   }
 
   void logout() {
     _session = null;
-    client.authenticationKeyManager?.remove();
+    _authKeyProvider.clear();
     notifyListeners();
   }
 
@@ -57,5 +64,19 @@ class ApiClient extends ChangeNotifier {
   }) =>
       client.wallet.transfer(toEmail, amountCents, description);
 
-  Future<List<Transaction>> getHistory() => client.wallet.getHistory();
+  Future<List<Transaction>> getHistory() => client.wallet.getHistory(limit: 50);
+}
+
+class _MemoryAuthKeyProvider implements ClientAuthKeyProvider {
+  String? _token;
+
+  @override
+  Future<String?> get authHeaderValue async {
+    final token = _token;
+    return token == null ? null : wrapAsBearerAuthHeaderValue(token);
+  }
+
+  void setToken(String token) => _token = token;
+
+  void clear() => _token = null;
 }

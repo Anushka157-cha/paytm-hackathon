@@ -7,6 +7,7 @@ environment:
   sdk: '>=3.8.0 <4.0.0'
 
 dependencies:
+  serverpod_auth_client: 4.2.0
   serverpod_client: 4.2.0
   http: ^1.1.0
 

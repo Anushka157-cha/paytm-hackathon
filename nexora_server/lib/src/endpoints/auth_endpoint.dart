@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:serverpod/serverpod.dart';
 import '../generated/protocol.dart';
+import '../nexora_authentication.dart';
 
 /// Email/password register + login for the NEXORA MVP.
 /// Prefer serverpod_auth modules for production social/email flows.
@@ -80,12 +82,10 @@ class AuthEndpoint extends Endpoint {
         transaction: txn,
       );
 
-      final token = base64Url.encode(
-        utf8.encode('$userId:${now.millisecondsSinceEpoch}:$passwordHash'),
-      );
+      final token = createNexoraAuthToken(session, userId);
 
-      await session.updateAuthenticated(
-        AuthenticationInfo(userId, <Scope>{}),
+      session.updateAuthenticated(
+        AuthenticationInfo('$userId', <Scope>{}, authId: token),
       );
 
       return AuthResponse(
@@ -123,15 +123,10 @@ class AuthEndpoint extends Endpoint {
       where: (t) => t.userId.equals(cred.userId),
     );
 
-    final now = DateTime.now().toUtc();
-    final token = base64Url.encode(
-      utf8.encode(
-        '${cred.userId}:${now.millisecondsSinceEpoch}:${cred.passwordHash}',
-      ),
-    );
+    final token = createNexoraAuthToken(session, cred.userId);
 
-    await session.updateAuthenticated(
-      AuthenticationInfo(cred.userId, <Scope>{}),
+    session.updateAuthenticated(
+      AuthenticationInfo('${cred.userId}', <Scope>{}, authId: token),
     );
 
     return AuthResponse(

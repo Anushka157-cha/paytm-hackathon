@@ -1,4 +1,4 @@
-import 'package:serverpod/serverpod.dart';
+import 'package:serverpod/serverpod.dart' hide Transaction;
 import '../generated/protocol.dart';
 
 /// Wallet ops: create, demo top-up, atomic transfer, history.
@@ -9,7 +9,11 @@ class WalletEndpoint extends Endpoint {
     if (auth == null) {
       throw Exception('Authentication required');
     }
-    return auth.userId;
+    final userId = int.tryParse(auth.userIdentifier);
+    if (userId == null) {
+      throw Exception('Invalid authenticated user identifier');
+    }
+    return userId;
   }
 
   /// Idempotent wallet create for the signed-in user.
@@ -207,15 +211,13 @@ class WalletEndpoint extends Endpoint {
     final sent = await Transaction.db.find(
       session,
       where: (t) => t.fromWalletId.equals(wid),
-      orderBy: (t) => t.createdAt,
-      orderDescending: true,
+      orderBy: (t) => t.createdAt.desc(),
       limit: limit,
     );
     final received = await Transaction.db.find(
       session,
       where: (t) => t.toWalletId.equals(wid),
-      orderBy: (t) => t.createdAt,
-      orderDescending: true,
+      orderBy: (t) => t.createdAt.desc(),
       limit: limit,
     );
 
