@@ -225,7 +225,8 @@ class TransactionUpdateTable extends _is.UpdateTable<TransactionTable> {
 }
 
 class TransactionTable extends _is.Table<int?> {
-  TransactionTable({super.tableRelation}) : super(tableName: 'transaction') {
+  TransactionTable({super.tableRelation})
+    : super(tableName: 'wallet_transaction') {
     updateTable = TransactionUpdateTable(this);
     fromWalletId = _is.ColumnInt('fromWalletId', this);
     toWalletId = _is.ColumnInt('toWalletId', this);

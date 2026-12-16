@@ -1,6 +1,6 @@
 ### NEXORA ledger entry — transfers and top-ups
 class: Transaction
-table: transaction
+table: wallet_transaction
 fields:
   fromWalletId: int?
   toWalletId: int
@@ -10,9 +10,9 @@ fields:
   createdAt: DateTime, default=now
   status: String, default='completed'
 indexes:
-  transaction_from_idx:
+  wallet_tx_from_idx:
     fields: fromWalletId
-  transaction_to_idx:
+  wallet_tx_to_idx:
     fields: toWalletId
-  transaction_created_idx:
+  wallet_tx_created_idx:
     fields: createdAt

@@ -16,25 +16,6 @@ CREATE UNIQUE INDEX "credential_user_idx" ON "credential" USING btree ("userId")
 CREATE UNIQUE INDEX "credential_email_idx" ON "credential" USING btree ("email");
 
 --
--- Class Transaction as table transaction
---
-CREATE TABLE "transaction" (
-    "id" bigserial PRIMARY KEY,
-    "fromWalletId" bigint,
-    "toWalletId" bigint NOT NULL,
-    "amountCents" bigint NOT NULL,
-    "type" text NOT NULL,
-    "description" text,
-    "createdAt" timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "status" text NOT NULL DEFAULT 'completed'::text
-);
-
--- Indexes
-CREATE INDEX "transaction_from_idx" ON "transaction" USING btree ("fromWalletId");
-CREATE INDEX "transaction_to_idx" ON "transaction" USING btree ("toWalletId");
-CREATE INDEX "transaction_created_idx" ON "transaction" USING btree ("createdAt");
-
---
 -- Class UserProfile as table user_profile
 --
 CREATE TABLE "user_profile" (
@@ -63,6 +44,25 @@ CREATE TABLE "wallet" (
 
 -- Indexes
 CREATE UNIQUE INDEX "wallet_user_idx" ON "wallet" USING btree ("userId");
+
+--
+-- Class WalletTransaction as table wallet_transaction
+--
+CREATE TABLE "wallet_transaction" (
+    "id" bigserial PRIMARY KEY,
+    "fromWalletId" bigint,
+    "toWalletId" bigint NOT NULL,
+    "amountCents" bigint NOT NULL,
+    "type" text NOT NULL,
+    "description" text,
+    "createdAt" timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "status" text NOT NULL DEFAULT 'completed'::text
+);
+
+-- Indexes
+CREATE INDEX "wallet_tx_from_idx" ON "wallet_transaction" USING btree ("fromWalletId");
+CREATE INDEX "wallet_tx_to_idx" ON "wallet_transaction" USING btree ("toWalletId");
+CREATE INDEX "wallet_tx_created_idx" ON "wallet_transaction" USING btree ("createdAt");
 
 --
 -- Class CloudStorageEntry as table serverpod_cloud_storage
@@ -477,9 +477,9 @@ ALTER TABLE ONLY "serverpod_query_log"
 -- MIGRATION VERSION FOR nexora
 --
 INSERT INTO "serverpod_migrations" ("module", "version", "timestamp")
-    VALUES ('nexora', '20261216145457653-initial', now())
+    VALUES ('nexora', '20261216150421571', now())
     ON CONFLICT ("module")
-    DO UPDATE SET "version" = '20261216145457653-initial', "timestamp" = now();
+    DO UPDATE SET "version" = '20261216150421571', "timestamp" = now();
 
 --
 -- MIGRATION VERSION FOR serverpod
