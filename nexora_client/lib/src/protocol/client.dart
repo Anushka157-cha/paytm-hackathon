@@ -15,6 +15,7 @@ import 'dart:async' as _ida;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:nexora_client/src/protocol/auth_response.dart' as _itia31kf;
 import 'package:nexora_client/src/protocol/transaction.dart' as _i3cbdt9f;
+import 'package:nexora_client/src/protocol/transfer_result.dart' as _ien4m5nn;
 import 'package:nexora_client/src/protocol/wallet.dart' as _iiuzzt4m;
 import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i312scxx;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
@@ -69,15 +70,19 @@ class EndpointWallet extends _isc.EndpointRef {
       });
 
   /// Atomic transfer by recipient email.
-  _ida.Future<_i3cbdt9f.Transaction> transfer(
+  _ida.Future<_ien4m5nn.TransferResult> transfer(
     String toEmail,
     int amountCents,
     String? description,
-  ) => caller.callServerEndpoint<_i3cbdt9f.Transaction>('wallet', 'transfer', {
-    'toEmail': toEmail,
-    'amountCents': amountCents,
-    'description': description,
-  });
+  ) => caller.callServerEndpoint<_ien4m5nn.TransferResult>(
+    'wallet',
+    'transfer',
+    {
+      'toEmail': toEmail,
+      'amountCents': amountCents,
+      'description': description,
+    },
+  );
 
   /// Current user's wallet, or null if missing.
   _ida.Future<_iiuzzt4m.Wallet?> getMyWallet() =>

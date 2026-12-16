@@ -1,0 +1,4 @@
+class: TransferResult
+fields:
+  transaction: Transaction?
+  error: String?

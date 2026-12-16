@@ -18,11 +18,13 @@ import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i1n3uhu0;
 import 'auth_response.dart' as _iuyz7l8a;
 import 'credential.dart' as _iu938t42;
 import 'transaction.dart' as _iiginarz;
+import 'transfer_result.dart' as _i1yn304v;
 import 'user_profile.dart' as _ir2mn8w1;
 import 'wallet.dart' as _intrlxje;
 export 'auth_response.dart';
 export 'credential.dart';
 export 'transaction.dart';
+export 'transfer_result.dart';
 export 'user_profile.dart';
 export 'wallet.dart';
 
@@ -42,11 +44,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iuyz7l8a.AuthResponse>,
           _is.getType<_iu938t42.Credential>,
           _is.getType<_iiginarz.Transaction>,
+          _is.getType<_i1yn304v.TransferResult>,
           _is.getType<_ir2mn8w1.UserProfile>,
           _is.getType<_intrlxje.Wallet>,
           _is.getType<_iuyz7l8a.AuthResponse?>,
           _is.getType<_iu938t42.Credential?>,
           _is.getType<_iiginarz.Transaction?>,
+          _is.getType<_i1yn304v.TransferResult?>,
           _is.getType<_ir2mn8w1.UserProfile?>,
           _is.getType<_intrlxje.Wallet?>,
           _is.getType<List<_idxjqj1l.Transaction>>,
@@ -56,6 +60,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'AuthResponse',
           'Credential',
           'Transaction',
+          'TransferResult',
           'UserProfile',
           'Wallet',
         ],
@@ -407,6 +412,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iiginarz.Transaction) {
       return _iiginarz.Transaction.fromJson(data) as T;
     }
+    if (t == _i1yn304v.TransferResult) {
+      return _i1yn304v.TransferResult.fromJson(data) as T;
+    }
     if (t == _ir2mn8w1.UserProfile) {
       return _ir2mn8w1.UserProfile.fromJson(data) as T;
     }
@@ -421,6 +429,10 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_iiginarz.Transaction?>()) {
       return (data != null ? _iiginarz.Transaction.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i1yn304v.TransferResult?>()) {
+      return (data != null ? _i1yn304v.TransferResult.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_ir2mn8w1.UserProfile?>()) {
       return (data != null ? _ir2mn8w1.UserProfile.fromJson(data) : null) as T;
@@ -452,6 +464,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _iuyz7l8a.AuthResponse => 'AuthResponse',
       _iu938t42.Credential => 'Credential',
       _iiginarz.Transaction => 'Transaction',
+      _i1yn304v.TransferResult => 'TransferResult',
       _ir2mn8w1.UserProfile => 'UserProfile',
       _intrlxje.Wallet => 'Wallet',
       _ => null,
@@ -474,6 +487,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'Credential';
       case _iiginarz.Transaction():
         return 'Transaction';
+      case _i1yn304v.TransferResult():
+        return 'TransferResult';
       case _ir2mn8w1.UserProfile():
         return 'UserProfile';
       case _intrlxje.Wallet():
@@ -504,6 +519,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Transaction') {
       return deserialize<_iiginarz.Transaction>(data['data']);
+    }
+    if (dataClassName == 'TransferResult') {
+      return deserialize<_i1yn304v.TransferResult>(data['data']);
     }
     if (dataClassName == 'UserProfile') {
       return deserialize<_ir2mn8w1.UserProfile>(data['data']);

@@ -57,7 +57,7 @@ class ApiClient extends ChangeNotifier {
   Future<Wallet> demoTopUp(int amountCents) =>
       client.wallet.demoTopUp(amountCents);
 
-  Future<Transaction> transfer(
+  Future<TransferResult> transfer(
     String toEmail,
     int amountCents, {
     String? description,

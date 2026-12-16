@@ -17,10 +17,12 @@ import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 import 'auth_response.dart' as _iuyz7l8a;
 import 'transaction.dart' as _iiginarz;
+import 'transfer_result.dart' as _i1yn304v;
 import 'user_profile.dart' as _ir2mn8w1;
 import 'wallet.dart' as _intrlxje;
 export 'auth_response.dart';
 export 'transaction.dart';
+export 'transfer_result.dart';
 export 'user_profile.dart';
 export 'wallet.dart';
 export 'client.dart';
@@ -40,10 +42,12 @@ class Protocol extends _isc.SerializationManager
         types: const [
           _isc.getType<_iuyz7l8a.AuthResponse>,
           _isc.getType<_iiginarz.Transaction>,
+          _isc.getType<_i1yn304v.TransferResult>,
           _isc.getType<_ir2mn8w1.UserProfile>,
           _isc.getType<_intrlxje.Wallet>,
           _isc.getType<_iuyz7l8a.AuthResponse?>,
           _isc.getType<_iiginarz.Transaction?>,
+          _isc.getType<_i1yn304v.TransferResult?>,
           _isc.getType<_ir2mn8w1.UserProfile?>,
           _isc.getType<_intrlxje.Wallet?>,
           _isc.getType<List<_i3cbdt9f.Transaction>>,
@@ -52,6 +56,7 @@ class Protocol extends _isc.SerializationManager
         classNames: const [
           'AuthResponse',
           'Transaction',
+          'TransferResult',
           'UserProfile',
           'Wallet',
         ],
@@ -84,6 +89,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _iiginarz.Transaction) {
       return _iiginarz.Transaction.fromJson(data) as T;
     }
+    if (t == _i1yn304v.TransferResult) {
+      return _i1yn304v.TransferResult.fromJson(data) as T;
+    }
     if (t == _ir2mn8w1.UserProfile) {
       return _ir2mn8w1.UserProfile.fromJson(data) as T;
     }
@@ -95,6 +103,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iiginarz.Transaction?>()) {
       return (data != null ? _iiginarz.Transaction.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i1yn304v.TransferResult?>()) {
+      return (data != null ? _i1yn304v.TransferResult.fromJson(data) : null)
+          as T;
     }
     if (t == _isc.getType<_ir2mn8w1.UserProfile?>()) {
       return (data != null ? _ir2mn8w1.UserProfile.fromJson(data) : null) as T;
@@ -125,6 +137,7 @@ class Protocol extends _isc.SerializationManager
     return switch (type) {
       _iuyz7l8a.AuthResponse => 'AuthResponse',
       _iiginarz.Transaction => 'Transaction',
+      _i1yn304v.TransferResult => 'TransferResult',
       _ir2mn8w1.UserProfile => 'UserProfile',
       _intrlxje.Wallet => 'Wallet',
       _ => null,
@@ -145,6 +158,8 @@ class Protocol extends _isc.SerializationManager
         return 'AuthResponse';
       case _iiginarz.Transaction():
         return 'Transaction';
+      case _i1yn304v.TransferResult():
+        return 'TransferResult';
       case _ir2mn8w1.UserProfile():
         return 'UserProfile';
       case _intrlxje.Wallet():
@@ -168,6 +183,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Transaction') {
       return deserialize<_iiginarz.Transaction>(data['data']);
+    }
+    if (dataClassName == 'TransferResult') {
+      return deserialize<_i1yn304v.TransferResult>(data['data']);
     }
     if (dataClassName == 'UserProfile') {
       return deserialize<_ir2mn8w1.UserProfile>(data['data']);

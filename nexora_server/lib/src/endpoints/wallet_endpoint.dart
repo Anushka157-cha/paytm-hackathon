@@ -96,14 +96,14 @@ class WalletEndpoint extends Endpoint {
   }
 
   /// Atomic transfer by recipient email.
-  Future<Transaction> transfer(
+  Future<TransferResult> transfer(
     Session session,
     String toEmail,
     int amountCents,
     String? description,
   ) async {
     if (amountCents <= 0) {
-      throw Exception('Amount must be positive');
+      return TransferResult(error: 'Enter an amount greater than zero.');
     }
     final fromUserId = _requireUserId(session);
     final normalizedTo = toEmail.toLowerCase().trim();
@@ -115,10 +115,12 @@ class WalletEndpoint extends Endpoint {
         transaction: txn,
       );
       if (fromWallet == null) {
-        throw Exception('Sender has no wallet');
+        return TransferResult(error: 'Your wallet could not be found.');
       }
       if (fromWallet.balanceCents < amountCents) {
-        throw Exception('Insufficient balance');
+        return TransferResult(
+          error: 'Insufficient balance. Top up your wallet first.',
+        );
       }
 
       final toProfile = await UserProfile.db.findFirstRow(
@@ -127,10 +129,14 @@ class WalletEndpoint extends Endpoint {
         transaction: txn,
       );
       if (toProfile == null) {
-        throw Exception('Recipient not found');
+        return TransferResult(
+          error: 'Recipient account not found. Ask them to register first.',
+        );
       }
       if (toProfile.userId == fromUserId) {
-        throw Exception('Cannot transfer to yourself');
+        return TransferResult(
+          error: 'You cannot transfer money to your own account.',
+        );
       }
 
       var toWallet = await Wallet.db.findFirstRow(
@@ -173,7 +179,7 @@ class WalletEndpoint extends Endpoint {
         transaction: txn,
       );
 
-      return await Transaction.db.insertRow(
+      final transaction = await Transaction.db.insertRow(
         session,
         Transaction(
           fromWalletId: fromWallet.id,
@@ -186,6 +192,7 @@ class WalletEndpoint extends Endpoint {
         ),
         transaction: txn,
       );
+      return TransferResult(transaction: transaction);
     });
   }
 

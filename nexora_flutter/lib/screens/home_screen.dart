@@ -126,7 +126,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final api = context.read<ApiClient>();
     try {
-      await api.transfer(emailCtrl.text.trim(), cents);
+      final result = await api.transfer(emailCtrl.text.trim(), cents);
+      if (result.error != null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(result.error!)),
+          );
+        }
+        return;
+      }
+      if (result.transaction == null) {
+        throw StateError('Transfer response did not contain a transaction.');
+      }
       await _refresh();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
