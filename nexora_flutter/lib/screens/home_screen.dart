@@ -105,6 +105,25 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     final cents = (dollars * 100).round();
+    final wallet = _wallet;
+    if (wallet == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Refresh your wallet before transferring')),
+      );
+      return;
+    }
+    if (cents > wallet.balanceCents) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Insufficient balance. Available: '
+            '${_formatCents(wallet.balanceCents)}. Top up first.',
+          ),
+        ),
+      );
+      return;
+    }
+
     final api = context.read<ApiClient>();
     try {
       await api.transfer(emailCtrl.text.trim(), cents);
